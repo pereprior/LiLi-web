@@ -87,7 +87,7 @@ pnpm run ci
 
 This runs lint, formatting, type checks, build and Vitest with V8 coverage. Tests cover language fallback, pluralization, localized dates and messages, session-aware redirects, task selection and browser history, the HTTP contract and `204`, query serialization, session lifecycle, Madrid date serialization, partial updates, validation, terminal and family status controls, and discarded late responses.
 
-The GitHub Actions workflow runs separate jobs for type checking, build, test coverage, lint/formatting and browser tests on pushes and pull requests to `main`, following the sibling API's CI structure. Each job installs the locked dependencies and runs independently. The browser job installs Chromium and its system dependencies before Playwright runs. Live API checks remain opt-in.
+The GitHub Actions workflow runs separate jobs for type checking, build, test coverage and browser tests on pushes and pull requests to `main`. The coverage job runs `pnpm test:coverage` and prints the overall coverage in its log. The browser job installs Chromium and its system dependencies before Playwright runs. Live API checks remain opt-in.
 
 Browser checks use Playwright Chromium in desktop and mobile sizes with light and dark themes:
 
@@ -102,7 +102,7 @@ The browser suite starts Vite or uses an existing server at port 5173. Most flow
 RUN_LIVE_API=true pnpm test:browser
 ```
 
-The browser flows exercise the English default, language switching and persistence, login redirects and reloads, task detail reloads and back/forward navigation, task and subtask management, cancellation refresh, filtered family navigation, session expiration, successful saves followed by failed reads, and the favicon. Run CI and browser checks separately. Coverage is printed in the console; temporary test files stay under `node_modules/.cache/`.
+The browser flows exercise the English default, language switching and persistence, login redirects and reloads, task detail reloads and back/forward navigation, task and subtask management, cancellation refresh, filtered family navigation, session expiration, successful saves followed by failed reads, and the favicon. Run CI and browser checks separately. Playwright stores temporary test files under `node_modules/.cache/`.
 
 The [implementation plan](docs/plan-implementacion-frontend.md) is implemented at the frontend level. Remaining checks are real Google sign-in, authenticated writes with real cookies and Origin, Gmail receipt, and production hosting. Complete keyboard navigation and focus restoration, and recovery from an invalid Madrid daylight-saving time also need explicit verification.
 
